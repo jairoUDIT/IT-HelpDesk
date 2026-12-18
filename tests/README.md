@@ -6,4 +6,3 @@ Con el servidor iniciado:
 4. Buscar un título y filtrar por estado: se muestran las coincidencias.
 5. Reiniciar Java: se conservan los datos.
 6. Eliminar una incidencia: desaparece y no vuelve tras reiniciar.
-7. Abrir /api/tickets en el navegador: se obtiene JSON.
