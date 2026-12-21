@@ -43,7 +43,17 @@ Grid distribuye los paneles en dos columnas de proporción 1:2 y las estadístic
 Cuando el viewport mide 760px o menos, los paneles pasan a una columna, se reducen los espacios de estadísticas y los filtros pueden saltar de línea.
 
 ## 5. Estilos dinámicos
-JavaScript crea elementos con clases `stat`, `ticket`, `priority`, `actions` y `delete`. CSS se aplica también a esos elementos aunque no estén escritos inicialmente en index.html. `white-space:pre-wrap` conserva saltos de línea en descripciones y `overflow-wrap:anywhere` permite partir palabras largas.
+JavaScript crea elementos con clases `stat`, `ticket`, `priority`, `actions` y `delete`. CSS se aplica también a esos elementos aunque no estén escritos inicialmente en index.html.
+
+Cada tarjeta conserva la clase base `ticket` y recibe otra clase según el estado:
+
+| Estado | Clase CSS | Color de la tarjeta |
+|---|---|---|
+| Abierta | `ticket--open` | Rojo |
+| En curso | `ticket--in-progress` | Amarillo |
+| Resuelta | `ticket--resolved` | Verde |
+
+El color claro de fondo y el borde izquierdo coloreado ayudan a reconocer la tarjeta. El selector de estado mantiene visible el nombre del estado como texto; el color es una señal adicional, no la única forma de identificarlo. Al cambiar el estado, JavaScript vuelve a renderizar la tarjeta y CSS aplica la clase correspondiente. `white-space:pre-wrap` conserva saltos de línea en descripciones y `overflow-wrap:anywhere` permite partir palabras largas.
 
 ## 6. Experimentos
 - Cambia el color de header y button.
