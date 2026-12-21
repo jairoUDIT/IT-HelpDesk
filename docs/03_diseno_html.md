@@ -14,7 +14,9 @@ Archivo: `src/main/resources/web/index.html`. HTML define la estructura semánti
 UTF-8 permite representar tildes. viewport adapta el área visible a la pantalla. link carga CSS y script carga JavaScript. defer retrasa la ejecución del script hasta que se haya analizado el HTML. Las rutas comienzan por / porque los archivos los sirve Java desde el mismo origen.
 
 ## 2. Organización del cuerpo
-`header` contiene la marca y descripción; `main` contiene el título, estadísticas y dos paneles. `.layout` agrupa el formulario y el listado. `section` organiza regiones temáticas; `h1` y `h2` definen jerarquía.
+`header` contiene la marca, descripción y el control de apariencia; `main` contiene el título, estadísticas y dos paneles. `.layout` agrupa el formulario y el listado. `section` organiza regiones temáticas; `h1` y `h2` definen jerarquía.
+
+El control `#theme-toggle` alterna entre los temas claro y oscuro. `#theme-label` muestra el tema activo y `aria-pressed` comunica el estado oscuro del botón a tecnologías de asistencia.
 
 ## 3. Formulario
 
@@ -34,6 +36,8 @@ UTF-8 permite representar tildes. viewport adapta el área visible a la pantalla
 | #filter | Filtro por estado |
 | #tickets | Contenedor de tarjetas dinámicas |
 | #message | Mensajes de operación |
+| #theme-toggle | Alterna el tema claro/oscuro |
+| #theme-label | Indica el tema activo |
 | .panel, .layout, .stats | Estilos y distribución CSS |
 
 Un id identifica un elemento; una clase puede reutilizarse. Los contenedores stats y tickets empiezan vacíos porque JavaScript los rellena. `aria-live="polite"`, `aria-label` y `role="status"` ayudan a comunicar información a tecnologías de asistencia.

@@ -3,7 +3,35 @@ const list = document.querySelector('#tickets');
 const search = document.querySelector('#search');
 const filter = document.querySelector('#filter');
 const message = document.querySelector('#message');
+const themeToggle = document.querySelector('#theme-toggle');
+const themeLabel = document.querySelector('#theme-label');
+const themeStorageKey = 'it-helpdesk-theme';
 let tickets = [];
+function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    themeLabel.textContent = isDark ? 'Modo oscuro activo' : 'Modo claro activo';
+    themeToggle.textContent = isDark ? 'Activar modo claro' : 'Activar modo oscuro';
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+}
+function savedTheme() {
+    try {
+        return localStorage.getItem(themeStorageKey) === 'dark' ? 'dark' : 'light';
+    } catch (error) {
+        message.textContent = 'No se pudo cargar la preferencia de apariencia guardada.';
+        return 'light';
+    }
+}
+applyTheme(savedTheme());
+themeToggle.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    try {
+        localStorage.setItem(themeStorageKey, theme);
+    } catch (error) {
+        message.textContent = 'No se pudo guardar la preferencia de apariencia.';
+    }
+});
 async function request(path = '', method = 'GET', data) {
     const options = {method};
     if (data) options.body = new URLSearchParams(data);

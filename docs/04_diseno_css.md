@@ -45,7 +45,10 @@ Cuando el viewport mide 760px o menos, los paneles pasan a una columna, se reduc
 ## 5. Estilos dinámicos
 JavaScript crea elementos con clases `stat`, `ticket`, `priority`, `actions` y `delete`. CSS se aplica también a esos elementos aunque no estén escritos inicialmente en index.html. `white-space:pre-wrap` conserva saltos de línea en descripciones y `overflow-wrap:anywhere` permite partir palabras largas.
 
-## 6. Experimentos
+## 6. Tema claro y oscuro
+Las variables CSS de `:root` definen los colores del tema claro. Cuando JavaScript añade `data-theme="dark"` al elemento raíz, las variables se sustituyen por una paleta oscura y `color-scheme:dark` adapta también los controles nativos del navegador. Las superficies, textos, campos, botones y acentos usan estas variables para mantener contraste y legibilidad en ambos modos.
+
+## 7. Experimentos
 - Cambia el color de header y button.
 - Modifica 1fr 2fr por 1fr 1fr y compara los paneles.
 - Usa F12 y el modo de dispositivo móvil para comprobar el punto de ruptura de 760px.

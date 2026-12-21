@@ -12,6 +12,8 @@ let tickets = [];
 
 querySelector busca elementos por selector CSS. const impide reasignar la referencia; let permite sustituir el array tickets cuando llegan datos nuevos. Este array es una copia en el navegador; el almacenamiento persistente pertenece al backend.
 
+`#theme-toggle` y `#theme-label` controlan la apariencia de la interfaz. `applyTheme()` actualiza el atributo `data-theme`, el texto del modo activo y el estado accesible del botón. La clave `it-helpdesk-theme` guarda la preferencia en `localStorage` para restaurarla al volver a cargar la página; si el navegador bloquea el almacenamiento, se informa en `#message`.
+
 ## 2. Comunicación HTTP
 
 ```javascript
