@@ -29,7 +29,22 @@ function render() {
     list.replaceChildren();
     const query = search.value.toLowerCase();
     const visible = tickets.filter(t => (!filter.value || t.status === filter.value) && (t.title + ' ' + t.description).toLowerCase().includes(query));
-    if (!visible.length) list.append(element('p', 'No hay incidencias que mostrar.'));
+    if (!tickets.length) {
+        list.append(element('p', 'Aún no hay incidencias registradas. Registra una para empezar.', 'empty-state'));
+    } else if (!visible.length) {
+        const emptyState = element('div', '', 'empty-state');
+        emptyState.append(element('p', 'No hay incidencias que coincidan con la búsqueda o el filtro.'));
+        const clearButton = element('button', 'Limpiar búsqueda y filtros');
+        clearButton.type = 'button';
+        clearButton.onclick = () => {
+            search.value = '';
+            filter.value = '';
+            render();
+            search.focus();
+        };
+        emptyState.append(clearButton);
+        list.append(emptyState);
+    }
     for (const t of visible) {
         const card = element('article', '', 'ticket');
         card.append(element('h3', t.title), element('span', 'Prioridad: ' + t.priority, 'priority'), element('p', t.description));
