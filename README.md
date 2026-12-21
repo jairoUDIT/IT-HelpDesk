@@ -149,6 +149,7 @@ Desde la aplicación podremos:
 - Asignar prioridades.
 - Modificar estados.
 - Buscar y filtrar incidencias.
+- Alternar entre modo claro y modo oscuro.
 - Eliminar incidencias.
 
 No es necesario utilizar la extensión Live Server, ya que

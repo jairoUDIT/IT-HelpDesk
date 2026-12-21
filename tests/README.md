@@ -1,13 +1,25 @@
 # Pruebas manuales
 Con el servidor iniciado:
-1. Crear una incidencia válida: aparece con estado Abierta y muestra «Incidencia registrada.».
-2. Intentar enviar campos vacíos: se rechaza.
-3. Cambiar estado: se actualiza el contador y muestra «Estado actualizado.».
-4. Buscar un título y filtrar por estado: se muestran las coincidencias.
-5. Reiniciar Java: se conservan los datos.
-6. Cancelar la confirmación de eliminación: la incidencia permanece y no se muestra el mensaje de eliminación.
-7. Confirmar la eliminación: la incidencia desaparece y muestra «Incidencia eliminada.»; no vuelve tras reiniciar.
-8. Abrir /api/tickets en el navegador: se obtiene JSON.
+1. Comprobar que la aplicación inicia en modo claro e indica el modo activo.
+2. Activar el modo oscuro: la página, paneles, campos, controles y textos cambian a una combinación oscura legible y el control indica el nuevo modo.
+3. Recargar la aplicación: se mantiene el modo oscuro seleccionado.
+4. Volver al modo claro y recargar: se mantiene el modo claro seleccionado.
+5. Crear una incidencia válida: aparece con estado Abierta.
+6. Intentar enviar campos vacíos: se rechaza.
+7. Cambiar estado: se actualiza el contador.
+8. Buscar un título y filtrar por estado: se muestran las coincidencias.
+9. Reiniciar Java: se conservan los datos.
+10. Eliminar una incidencia: desaparece y no vuelve tras reiniciar.
+11. Abrir /api/tickets en el navegador: se obtiene JSON.
+
+13. Crear una incidencia válida: aparece con estado Abierta y muestra «Incidencia registrada.».
+14. Intentar enviar campos vacíos: se rechaza.
+15. Cambiar estado: se actualiza el contador y muestra «Estado actualizado.».
+16. Buscar un título y filtrar por estado: se muestran las coincidencias.
+17. Reiniciar Java: se conservan los datos.
+18. Cancelar la confirmación de eliminación: la incidencia permanece y no se muestra el mensaje de eliminación.
+19. Confirmar la eliminación: la incidencia desaparece y muestra «Incidencia eliminada.»; no vuelve tras reiniciar.
+20. Abrir /api/tickets en el navegador: se obtiene JSON.
 
 10. Crear tres incidencias con títulos fáciles de distinguir. Cada una debe aparecer con estado `Abierta` y tarjeta roja.
 11. Cambiar la primera a `En curso` y la segunda a `Resuelta`. Comprobar que sus tarjetas pasan a amarillo y verde, respectivamente, y que la tercera sigue roja. El estado debe seguir identificándose por su texto y los contadores deben actualizarse.

@@ -55,7 +55,10 @@ Cada tarjeta conserva la clase base `ticket` y recibe otra clase según el estad
 
 El color claro de fondo y el borde izquierdo coloreado ayudan a reconocer la tarjeta. El selector de estado mantiene visible el nombre del estado como texto; el color es una señal adicional, no la única forma de identificarlo. Al cambiar el estado, JavaScript vuelve a renderizar la tarjeta y CSS aplica la clase correspondiente. `white-space:pre-wrap` conserva saltos de línea en descripciones y `overflow-wrap:anywhere` permite partir palabras largas.
 
-## 6. Experimentos
+## 6. Tema claro y oscuro
+Las variables CSS de `:root` definen los colores del tema claro. Cuando JavaScript añade `data-theme="dark"` al elemento raíz, las variables se sustituyen por una paleta oscura y `color-scheme:dark` adapta también los controles nativos del navegador. Las superficies, textos, campos, botones y acentos usan estas variables para mantener contraste y legibilidad en ambos modos.
+
+## 7. Experimentos
 - Cambia el color de header y button.
 - Modifica 1fr 2fr por 1fr 1fr y compara los paneles.
 - Usa F12 y el modo de dispositivo móvil para comprobar el punto de ruptura de 760px.

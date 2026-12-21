@@ -1,19 +1,22 @@
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#17263a;font:16px system-ui,sans-serif}
-header{background:#142b45;color:white;padding:20px 5%;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+:root{color-scheme:light;--page-bg:#f1f5f9;--text:#17263a;--muted-text:#475569;--header-bg:#142b45;--header-text:white;--surface:#fff;--surface-border:#dbe3ec;--input-bg:#fff;--input-border:#aab8c8;--accent:#185a91;--button-bg:#17639c;--button-text:white;--danger-bg:#a12636}
+:root[data-theme="dark"]{color-scheme:dark;--page-bg:#0f172a;--text:#e2e8f0;--muted-text:#cbd5e1;--header-bg:#111827;--header-text:#f8fafc;--surface:#1e293b;--surface-border:#475569;--input-bg:#0f172a;--input-border:#64748b;--accent:#93c5fd;--button-bg:#2563eb;--button-text:#fff;--danger-bg:#b91c1c}
+body{margin:0;background:var(--page-bg);color:var(--text);font:16px system-ui,sans-serif}
+header{background:var(--header-bg);color:var(--header-text);padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:22px}
+.theme-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 main{max-width:1200px;margin:auto;padding:32px 24px}
 h1{margin:0;font-size:34px}
 h2{font-size:20px;margin-top:0}
-p{color:#475569}
+p{color:var(--muted-text)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
-.stat,.panel{background:white;border:1px solid #dbe3ec;border-radius:12px;padding:20px}
-.stat strong{display:block;font-size:30px;color:#185a91}
+.stat,.panel{background:var(--surface);border:1px solid var(--surface-border);border-radius:12px;padding:20px}
+.stat strong{display:block;font-size:30px;color:var(--accent)}
 .layout{display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:start}
 label{display:block;font-weight:600;margin-bottom:16px}
-input,textarea,select{width:100%;padding:10px;border:1px solid #aab8c8;border-radius:6px;font:inherit;background:white;color:inherit}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--input-border);border-radius:6px;font:inherit;background:var(--input-bg);color:var(--text)}
 label input,label textarea,label select{margin-top:6px}
-button{border:0;border-radius:6px;padding:11px 15px;background:#17639c;color:white;font:inherit;cursor:pointer}
+button{border:0;border-radius:6px;padding:11px 15px;background:var(--button-bg);color:var(--button-text);font:inherit;cursor:pointer}
 button:disabled{opacity:.5}
 button:hover{filter:brightness(.9)}.filters,
     .actions{display:flex;gap:10px;margin-bottom:14px}
