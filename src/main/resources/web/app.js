@@ -38,21 +38,21 @@ function render() {
         select.setAttribute('aria-label', 'Estado de ' + t.title);
         for (const status of ['Abierta', 'En curso', 'Resuelta']) select.add(new Option(status, status));
         select.value = t.status;
-        select.onchange = () => perform(async () => { await request('/' + t.id, 'PATCH', {status: select.value}); });
+        select.onchange = () => perform(async () => { await request('/' + t.id, 'PATCH', {status: select.value}); }, 'Estado actualizado.');
         const del = element('button', 'Eliminar', 'delete');
-        del.onclick = () => { if (confirm('¿Eliminar esta incidencia?')) perform(() => request('/' + t.id, 'DELETE')); };
+        del.onclick = () => { if (confirm('¿Eliminar esta incidencia?')) perform(() => request('/' + t.id, 'DELETE'), 'Incidencia eliminada.'); };
         actions.append(select, del); card.append(actions); list.append(card);
     }
 }
 async function refresh() { tickets = await request(); render(); }
-async function perform(action) {
-    try { await action(); await refresh(); message.textContent = 'Cambios guardados.'; }
+async function perform(action, successMessage = 'Cambios guardados.') {
+    try { await action(); await refresh(); message.textContent = successMessage; }
     catch (error) { message.textContent = error.message; render(); }
 }
 form.addEventListener('submit', async event => {
     event.preventDefault();
     const button = form.querySelector('button'); button.disabled = true;
-    await perform(async () => { await request('', 'POST', new FormData(form)); form.reset(); });
+    await perform(async () => { await request('', 'POST', new FormData(form)); form.reset(); }, 'Incidencia registrada.');
     button.disabled = false;
 });
 search.addEventListener('input', render); filter.addEventListener('change', render);
