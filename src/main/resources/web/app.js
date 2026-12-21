@@ -95,14 +95,14 @@ function render() {
     }
 }
 async function refresh() { tickets = await request(); render(); }
-async function perform(action) {
-    try { await action(); await refresh(); message.textContent = 'Cambios guardados.'; }
+async function perform(action, successMessage = 'Cambios guardados.') {
+    try { await action(); await refresh(); message.textContent = successMessage; }
     catch (error) { message.textContent = error.message; render(); }
 }
 form.addEventListener('submit', async event => {
     event.preventDefault();
     const button = form.querySelector('button'); button.disabled = true;
-    await perform(async () => { await request('', 'POST', new FormData(form)); form.reset(); });
+    await perform(async () => { await request('', 'POST', new FormData(form)); form.reset(); }, 'Incidencia registrada.');
     button.disabled = false;
 });
 search.addEventListener('input', render); filter.addEventListener('change', render);
