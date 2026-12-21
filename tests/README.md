@@ -8,4 +8,3 @@ Con el servidor iniciado:
 6. Cambiar estado: se actualiza el contador.
 7. Buscar un título y filtrar por estado: se muestran las coincidencias.
 8. Eliminar una incidencia: desaparece y no vuelve tras reiniciar.
-9. Abrir /api/tickets en el navegador: se obtiene JSON.
