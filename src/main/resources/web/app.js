@@ -3,6 +3,11 @@ const list = document.querySelector('#tickets');
 const search = document.querySelector('#search');
 const filter = document.querySelector('#filter');
 const message = document.querySelector('#message');
+const ticketStatusClasses = new Map([
+    ['Abierta', 'ticket--open'],
+    ['En curso', 'ticket--in-progress'],
+    ['Resuelta', 'ticket--resolved']
+]);
 let tickets = [];
 async function request(path = '', method = 'GET', data) {
     const options = {method};
@@ -37,6 +42,8 @@ function render() {
     if (!visible.length) list.append(element('p', 'No hay incidencias que mostrar.'));
     for (const t of visible) {
         const card = element('article', '', 'ticket');
+        const statusClass = ticketStatusClasses.get(t.status);
+        if (statusClass) card.classList.add(statusClass);
         card.append(element('h3', t.title), element('span', 'Prioridad: ' + t.priority, 'priority'), element('p', t.description));
         const actions = element('div', '', 'actions');
         const select = document.createElement('select');

@@ -1,6 +1,6 @@
 # Pruebas manuales
 Con el servidor iniciado:
-1. Crear una incidencia válida: aparece con estado Abierta.
+1. Crear una incidencia válida: aparece con estado Abierta y tarjeta roja.
 2. Intentar enviar campos vacíos: se rechaza.
 3. Editar una incidencia: cambiar título, descripción y prioridad; guardar y comprobar que conserva su identificador y estado.
 4. Recargar la página y reiniciar Java: los datos editados se conservan.

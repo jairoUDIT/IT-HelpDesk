@@ -17,7 +17,10 @@ button{border:0;border-radius:6px;padding:11px 15px;background:#17639c;color:whi
 button:disabled{opacity:.5}
 button:hover{filter:brightness(.9)}.filters,
     .actions{display:flex;gap:10px;margin-bottom:14px}
-    .ticket{border-top:1px solid #dbe3ec;padding:16px 0}
+    .ticket{border:1px solid #dbe3ec;border-left:6px solid #94a3b8;border-radius:8px;background:white;padding:16px;margin:12px 0}
+    .ticket--open{border-left-color:#dc2626;background:#fef2f2}
+    .ticket--in-progress{border-left-color:#ca8a04;background:#fefce8}
+    .ticket--resolved{border-left-color:#16a34a;background:#f0fdf4}
     .ticket h3{margin:0}
     .ticket p{white-space:pre-wrap;overflow-wrap:anywhere}
     .ticket-edit{margin:12px 0;padding:16px;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px}
