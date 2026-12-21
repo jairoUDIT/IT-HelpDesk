@@ -17,6 +17,8 @@ button{border:0;border-radius:6px;padding:11px 15px;background:#17639c;color:whi
 button:disabled{opacity:.5}
 button:hover{filter:brightness(.9)}.filters,
     .actions{display:flex;gap:10px;margin-bottom:14px}
+    .empty-state{padding:18px;text-align:center;border:1px dashed #aab8c8;border-radius:8px;background:#f8fafc}
+    .empty-state p{margin-top:0}
     .ticket{border-top:1px solid #dbe3ec;padding:16px 0}
     .ticket h3{margin:0}
     .ticket p{white-space:pre-wrap;overflow-wrap:anywhere}
