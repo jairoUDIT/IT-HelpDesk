@@ -9,3 +9,13 @@ Con el servidor iniciado:
 7. Intentar enviar campos vacíos: se rechaza.
 8. Eliminar una incidencia: desaparece y no vuelve tras reiniciar.
 9. Abrir /api/tickets en el navegador: se obtiene JSON.
+
+
+11. Crear una incidencia válida: aparece con estado Abierta y tarjeta roja.
+12. Intentar enviar campos vacíos: se rechaza.
+13. Editar una incidencia: cambiar título, descripción y prioridad; guardar y comprobar que conserva su identificador y estado.
+14. Recargar la página y reiniciar Java: los datos editados se conservan.
+15. Intentar guardar la edición con título o descripción vacíos: se rechaza.
+16. Cambiar estado: se actualiza el contador.
+17. Buscar un título y filtrar por estado: se muestran las coincidencias.
+18. Eliminar una incidencia: desaparece y no vuelve tras reiniciar.

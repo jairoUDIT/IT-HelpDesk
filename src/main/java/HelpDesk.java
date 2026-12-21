@@ -50,6 +50,9 @@ public class HelpDesk {
     static String json(Ticket t) {
         return "{\"id\":"+q(t.id())+",\"title\":"+q(t.title())+",\"description\":"+q(t.description())+",\"priority\":"+q(t.priority())+",\"status\":"+q(t.status())+"}";
     }
+    static void validateTicket(String title, String desc, String priority) {
+        if(title.isEmpty() || title.length()>100 || desc.isEmpty() || desc.length()>1000 || !priorities.contains(priority)) throw new IllegalArgumentException("Datos de incidencia no válidos");
+    }
     static Map<String,String> form(HttpExchange x) throws IOException {
         byte[] body = x.getRequestBody().readNBytes(16385);
         if (body.length > 16384) throw new IllegalArgumentException("Petición demasiado grande");
@@ -77,16 +80,26 @@ public class HelpDesk {
                 if (method.equals("GET")) { reply(x,200,"["+String.join(",",tickets.values().stream().map(HelpDesk::json).toList())+"]"); return; }
                 if (!method.equals("POST")) { error(x,405,"Método no permitido"); return; }
                 var m=form(x); String title=m.getOrDefault("title","").strip(), desc=m.getOrDefault("description","").strip(), priority=m.getOrDefault("priority","");
-                if(title.isEmpty() || title.length()>100 || desc.isEmpty() || desc.length()>1000 || !priorities.contains(priority)) throw new IllegalArgumentException("Datos de incidencia no válidos");
+                validateTicket(title,desc,priority);
                 Ticket t=new Ticket(UUID.randomUUID().toString(),title,desc,priority,"Abierta"); next.put(t.id(),t); save(next); reply(x,201,json(t)); return;
             }
             if (!path.startsWith(base+"/")) { error(x,404,"Ruta no encontrada"); return; }
             String id=path.substring(base.length()+1); Ticket t=tickets.get(id);
             if(t==null) { error(x,404,"Incidencia no encontrada"); return; }
             if(method.equals("PATCH")) {
-                String status=form(x).getOrDefault("status","");
-                if(!statuses.contains(status)) throw new IllegalArgumentException("Estado no válido");
-                Ticket updated=new Ticket(id,t.title(),t.description(),t.priority(),status); next.put(id,updated); save(next); reply(x,200,json(updated));
+                var m=form(x);
+                Ticket updated;
+                if(m.containsKey("status")) {
+                    if(m.size()!=1) throw new IllegalArgumentException("Datos de incidencia no válidos");
+                    String status=m.get("status");
+                    if(!statuses.contains(status)) throw new IllegalArgumentException("Estado no válido");
+                    updated=new Ticket(id,t.title(),t.description(),t.priority(),status);
+                } else {
+                    String title=m.getOrDefault("title","").strip(), desc=m.getOrDefault("description","").strip(), priority=m.getOrDefault("priority","");
+                    validateTicket(title,desc,priority);
+                    updated=new Ticket(id,title,desc,priority,t.status());
+                }
+                next.put(id,updated); save(next); reply(x,200,json(updated));
             } else if(method.equals("DELETE")) { next.remove(id); save(next); reply(x,200,"{\"ok\":true}"); }
             else error(x,405,"Método no permitido");
         } catch(IllegalArgumentException e) { error(x,400,e.getMessage()); }
