@@ -1,4 +1,6 @@
 # Pruebas manuales
+Issue #22: crear una incidencia en cada estado y alternar repetidamente entre tema claro y oscuro. Comprobar que Abierta conserva el tono rojo, En curso el amarillo y Resuelta el verde, con fondos, bordes y texto de título, descripción y prioridad legibles en ambos temas. Verificar también el contenido del formulario de edición y que buscar, filtrar y recargar no cambian la correspondencia del estado y sus colores.
+
 Con el servidor iniciado:
 1. Borrar los datos del sitio o eliminar `it-helpdesk-theme` de `localStorage` y recargar: la aplicación inicia en modo claro, muestra «Modo claro activo» y el botón ofrece activar el modo oscuro.
 2. Crear una incidencia de prueba para tener contenido tanto en el formulario como en la lista.
