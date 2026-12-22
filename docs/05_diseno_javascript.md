@@ -12,6 +12,8 @@ let tickets = [];
 
 querySelector busca elementos por selector CSS. const impide reasignar la referencia; let permite sustituir el array tickets cuando llegan datos nuevos. Este array es una copia en el navegador; el almacenamiento persistente pertenece al backend.
 
+`#theme-toggle` y `#theme-label` controlan la apariencia de la interfaz. `applyTheme()` actualiza el atributo `data-theme`, el texto del modo activo y el estado accesible del botón. La clave `it-helpdesk-theme` guarda la preferencia en `localStorage` para restaurarla al volver a cargar la página; si el navegador bloquea el almacenamiento, se informa en `#message`.
+
 ## 2. Comunicación HTTP
 
 ```javascript
@@ -30,6 +32,8 @@ fetch realiza una petición HTTP asíncrona. await espera su resultado dentro de
 ## 3. Renderizado
 `element(tag, text, className)` crea un nodo con createElement, asigna textContent y opcionalmente una clase CSS. textContent trata el texto de usuarios como texto, no como HTML ejecutable. `render()` limpia los contenedores con replaceChildren(), calcula los tres contadores y crea tarjetas para las incidencias visibles. Cada tarjeta contiene título, prioridad, descripción, selector de estado y botón de eliminación.
 
+El mapa `ticketStatusClasses` asocia cada estado con una clase CSS: `Abierta` con `ticket--open` (rojo), `En curso` con `ticket--in-progress` (amarillo) y `Resuelta` con `ticket--resolved` (verde). `render()` añade la clase correspondiente a cada tarjeta. El selector de estado sigue mostrando el nombre como texto, de modo que el color no es la única señal.
+
 ## 4. Búsqueda y filtros
 
 ```javascript
@@ -46,7 +50,7 @@ filter devuelve un nuevo array con elementos que cumplen una condición. Se exig
 | submit del formulario | preventDefault evita la navegación; FormData recoge campos; POST crea la incidencia |
 | input de search | render() actualiza la búsqueda |
 | change de filter | render() actualiza el filtro |
-| change del selector de tarjeta | PATCH envía el nuevo estado |
+| change del selector de tarjeta | PATCH envía el nuevo estado; `refresh()` vuelve a cargar los datos y `render()` aplica el color correspondiente |
 | click en Eliminar | confirm solicita confirmación y DELETE elimina |
 
 Durante el envío del formulario se deshabilita su botón. `perform(action)` ejecuta la operación, llama a refresh() y muestra un mensaje; si hay error lo comunica y vuelve a renderizar. `refresh()` solicita GET, actualiza tickets y llama a render(). La última línea del archivo inicia la primera carga y captura errores.
